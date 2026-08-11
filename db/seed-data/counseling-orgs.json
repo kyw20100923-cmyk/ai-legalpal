@@ -1,0 +1,38 @@
+[
+  {
+    "nameKo": "대한법률구조공단",
+    "phone": "132",
+    "websiteUrl": "https://www.klac.or.kr",
+    "descriptionKo": "누구나 무료로 받을 수 있는 법률 상담. 필요하면 소송 지원까지 연결돼요. (평일 09:00~18:00)",
+    "isFree": true,
+    "sortOrder": 1,
+    "categorySlugs": ["school-violence", "jeonse-fraud", "privacy-breach"]
+  },
+  {
+    "nameKo": "청소년전화 1388",
+    "phone": "1388",
+    "websiteUrl": "https://www.1388.go.kr",
+    "descriptionKo": "학교폭력, 괴롭힘 등 청소년의 고민을 24시간 상담해주는 전화예요. 문자·카카오톡 상담도 가능해요.",
+    "isFree": true,
+    "sortOrder": 2,
+    "categorySlugs": ["school-violence", "jeonse-fraud", "privacy-breach"]
+  },
+  {
+    "nameKo": "학교폭력·성폭력 신고 117",
+    "phone": "117",
+    "websiteUrl": "https://www.safe182.go.kr",
+    "descriptionKo": "학교폭력을 신고하고 도움을 요청할 수 있는 전화예요. 경찰과 바로 연결되고, 24시간 운영돼요.",
+    "isFree": true,
+    "sortOrder": 3,
+    "categorySlugs": ["school-violence"]
+  },
+  {
+    "nameKo": "한국인터넷진흥원(KISA) 118상담센터",
+    "phone": "118",
+    "websiteUrl": "https://www.118.or.kr",
+    "descriptionKo": "개인정보 유출, 사진·영상 유포, 해킹 등 인터넷 관련 피해를 신고하고 상담받을 수 있어요.",
+    "isFree": true,
+    "sortOrder": 4,
+    "categorySlugs": ["privacy-breach"]
+  }
+]

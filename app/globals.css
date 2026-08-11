@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  /* 배경 · 표면 */
+  --background: #f6f2e9;
+  --surface: #fffdfa;
+
+  /* 텍스트 */
+  --ink: #1b2436;
+  --ink-soft: #6b6459;
+
+  /* 경계선 */
+  --hairline: #e4dcc9;
+
+  /* 네이비 (구조 · 주요 액션) */
+  --navy: #1f3352;
+  --navy-soft: #2d4870;
+
+  /* 골드 (강조) */
+  --gold: #8a6d1f;
+  --gold-soft: #f1e6c8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-hairline: var(--hairline);
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+
+  --font-sans: var(--font-gowun-dodum);
+  --font-display: var(--font-gaegu);
+}
+
+body {
+  background: var(--background);
+  color: var(--ink);
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "school-violence",
+    "nameKo": "학교폭력",
+    "descriptionKo": "친구나 다른 학생에게 맞거나, 괴롭힘·따돌림·사이버 괴롭힘을 당한 경우",
+    "iconName": "ShieldAlert",
+    "sortOrder": 1
+  },
+  {
+    "slug": "jeonse-fraud",
+    "nameKo": "전세사기 · 임대차",
+    "descriptionKo": "집주인이 전세금(보증금)을 안 돌려주거나, 계약 관련해서 억울한 일을 당한 경우",
+    "iconName": "KeyRound",
+    "sortOrder": 2
+  },
+  {
+    "slug": "privacy-breach",
+    "nameKo": "개인정보침해",
+    "descriptionKo": "내 사진이나 개인정보가 동의 없이 퍼지거나 유출된 경우",
+    "iconName": "LockKeyhole",
+    "sortOrder": 3
+  }
+]

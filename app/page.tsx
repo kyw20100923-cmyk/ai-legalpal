@@ -1,9 +1,34 @@
-import { getCategories } from "@/lib/db/queries";
+import { cookies } from "next/headers";
+import { auth } from "@/auth";
+import { getCategories, getRecentConsultations } from "@/lib/db/queries";
+import { GUEST_COOKIE } from "@/lib/guestCookie";
 import { CategoryGrid } from "@/components/CategoryGrid";
 import { ChatPanel } from "@/components/ChatPanel";
+import { EntryGate } from "@/components/EntryGate";
+import type { AssistantTurn, ChatMessage } from "@/lib/types/chat";
 
 export default async function Home() {
+  const session = await auth();
+  const cookieStore = await cookies();
+  const isGuest = cookieStore.get(GUEST_COOKIE)?.value === "1";
+
+  if (!session && !isGuest) {
+    return <EntryGate />;
+  }
+
   const categories = await getCategories();
+
+  const consultationRows = session?.user
+    ? await getRecentConsultations(session.user.id)
+    : [];
+  const initialMessages: ChatMessage[] = consultationRows.flatMap((row) => [
+    { id: `${row.id}-user`, role: "user" as const, content: row.inputText },
+    {
+      id: `${row.id}-assistant`,
+      role: "assistant" as const,
+      ...(row.aiResponseJson as AssistantTurn),
+    },
+  ]);
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8">
@@ -15,7 +40,7 @@ export default async function Home() {
 
       <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-start">
         <div className="md:w-3/5">
-          <ChatPanel />
+          <ChatPanel initialMessages={initialMessages} isMember={!!session} />
         </div>
 
         <div className="md:w-2/5">

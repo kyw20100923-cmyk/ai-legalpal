@@ -1,9 +1,13 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { auth } from "@/auth";
+import { getDb } from "@/lib/db/client";
+import { consultations } from "@/lib/db/schema";
 import { getCategories, getCategoryDetail } from "@/lib/db/queries";
 import { classifySituation } from "@/lib/ai/classify";
 import { groundAndGenerate } from "@/lib/ai/ground";
 import { answerGeneralQuestion } from "@/lib/ai/general";
+import type { AssistantTurn } from "@/lib/types/chat";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -46,9 +50,28 @@ export async function POST(request: Request) {
     return NextResponse.json({ status: "error", reply: "잘못된 요청입니다." }, { status: 400 });
   }
 
+  const session = await auth();
+
+  // 로그인한 회원만 대화 내용을 저장해서 다음에 이어서 이야기할 수 있게 한다. 비회원은 저장하지 않는다.
+  async function respond(turn: AssistantTurn, status = 200) {
+    if (session?.user) {
+      try {
+        await getDb().insert(consultations).values({
+          userId: session.user.id,
+          inputText: lastMessage.content,
+          detectedCategoryId: turn.category?.id ?? null,
+          aiResponseJson: turn,
+        });
+      } catch (err) {
+        console.error("[api/chat] 상담 기록 저장 실패", err);
+      }
+    }
+    return NextResponse.json(turn, { status });
+  }
+
   // 대화 첫 메시지가 너무 짧으면 AI 호출 없이 바로 안내 — 후속 메시지는 맥락이 있으므로 짧아도 분류기로 넘긴다.
   if (messages.length === 1 && lastMessage.content.trim().length < 10) {
-    return NextResponse.json({ status: "needs_more_detail", reply: NEEDS_MORE_DETAIL_MESSAGE });
+    return respond({ status: "needs_more_detail", reply: NEEDS_MORE_DETAIL_MESSAGE });
   }
 
   try {
@@ -60,17 +83,17 @@ export async function POST(request: Request) {
 
     if (classification.outcome === "needs_more_detail") {
       console.log("[api/chat] needs_more_detail:", classification.reason);
-      return NextResponse.json({ status: "needs_more_detail", reply: NEEDS_MORE_DETAIL_MESSAGE });
+      return respond({ status: "needs_more_detail", reply: NEEDS_MORE_DETAIL_MESSAGE });
     }
 
     if (classification.outcome === "off_topic") {
       console.log("[api/chat] off_topic:", classification.reason);
-      return NextResponse.json({ status: "off_topic", reply: OFF_TOPIC_MESSAGE });
+      return respond({ status: "off_topic", reply: OFF_TOPIC_MESSAGE });
     }
 
     if (classification.outcome === "general_question") {
       const { reply } = await answerGeneralQuestion(messages);
-      return NextResponse.json({ status: "general_question", reply });
+      return respond({ status: "general_question", reply });
     }
 
     // outcome === "situation"
@@ -92,7 +115,7 @@ export async function POST(request: Request) {
     };
 
     if (detail.lawReferences.length === 0) {
-      return NextResponse.json({
+      return respond({
         status: "no_reference_found",
         category: categorySummary,
         reply: NO_REFERENCE_MESSAGE,
@@ -103,7 +126,7 @@ export async function POST(request: Request) {
     const grounded = await groundAndGenerate(messages, detail.lawReferences);
 
     if (!grounded.hasRelevantReference) {
-      return NextResponse.json({
+      return respond({
         status: "no_reference_found",
         category: categorySummary,
         reply: NO_REFERENCE_MESSAGE,
@@ -115,7 +138,7 @@ export async function POST(request: Request) {
       grounded.citedReferenceIds.includes(ref.id),
     );
 
-    return NextResponse.json({
+    return respond({
       status: "ok",
       category: categorySummary,
       reply: grounded.reply,

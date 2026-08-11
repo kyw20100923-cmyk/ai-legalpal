@@ -12,7 +12,7 @@ export async function answerGeneralQuestion(messages: ChatHistoryItem[]): Promis
 
   const response = await client.messages.create({
     model: GROUND_MODEL,
-    max_tokens: 1000,
+    max_tokens: 1536,
     system: `너는 청소년에게 법률 지식을 쉬운 말로 설명해주는 AI 법률 친구야. 지금 사용자는 자신이 겪은 특정 사건을 이야기하는 게 아니라, 법에 대한 일반적인 궁금증을 묻고 있어.
 
 규칙:

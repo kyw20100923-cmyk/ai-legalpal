@@ -5,8 +5,14 @@ import { Loader2, Send } from "lucide-react";
 import type { AssistantTurn, ChatMessage } from "@/lib/types/chat";
 import { ChatMessageBubble } from "@/components/ChatMessageBubble";
 
-export function ChatPanel() {
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+export function ChatPanel({
+  initialMessages = [],
+  isMember = false,
+}: {
+  initialMessages?: ChatMessage[];
+  isMember?: boolean;
+}) {
+  const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -55,6 +61,11 @@ export function ChatPanel() {
 
   return (
     <div className="flex h-[65vh] flex-col rounded-lg border border-hairline bg-surface shadow-sm md:h-[70vh]">
+      {!isMember && (
+        <div className="border-b border-hairline bg-gold-soft/40 px-4 py-2 text-center text-xs text-ink-soft">
+          비회원으로 이용 중이에요. 대화 내용은 저장되지 않아요.
+        </div>
+      )}
       <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto p-4">
         {messages.length === 0 && (
           <div className="flex h-full items-center justify-center text-center text-sm text-ink-soft">

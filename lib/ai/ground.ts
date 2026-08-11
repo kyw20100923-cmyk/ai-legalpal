@@ -18,7 +18,7 @@ export async function groundAndGenerate(
 
   const response = await client.messages.create({
     model: GROUND_MODEL,
-    max_tokens: 1500,
+    max_tokens: 2048,
     system: `너는 청소년과 대화하면서 법률 상황을 쉬운 말로 설명해주는 AI 법률 친구야. 지금까지의 대화 흐름을 이어받아서, 마지막 사용자 메시지에 자연스럽게 대화체로 답해.
 
 아래는 이 상황과 관련해서 미리 검증된 법률 조항 목록이야. 조항을 인용할 때는 반드시 이 목록의 id만 citedReferenceIds에 넣어야 해. 목록에 없는 조항을 새로 지어내거나 추측해서 언급하면 안 돼.

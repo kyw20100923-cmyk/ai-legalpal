@@ -7,11 +7,21 @@ import {
   counselingOrganizations,
   counselingOrgCategories,
   categoryCopingSteps,
+  consultations,
 } from "./schema";
 
 export async function getCategories() {
   const db = getDb();
   return db.select().from(categories).orderBy(categories.sortOrder);
+}
+
+export async function getRecentConsultations(userId: string) {
+  const db = getDb();
+  return db
+    .select()
+    .from(consultations)
+    .where(eq(consultations.userId, userId))
+    .orderBy(consultations.createdAt);
 }
 
 export type LawReferenceView = {

@@ -7,7 +7,7 @@ export function CategoryGrid({
   categories: (typeof categories.$inferSelect)[];
 }) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <div className="flex gap-3 overflow-x-auto pb-1">
       {items.map((c) => (
         <CategoryCard
           key={c.id}

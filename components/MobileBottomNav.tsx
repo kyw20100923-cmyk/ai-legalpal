@@ -2,10 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LogOut, UserRound } from "lucide-react";
+import type { Session } from "next-auth";
 import { NAV_ITEMS } from "@/lib/nav";
+import { logout } from "@/lib/actions/auth";
 
-export function MobileBottomNav() {
+export function MobileBottomNav({ session }: { session: Session | null }) {
   const pathname = usePathname();
+  const accountActive = pathname.startsWith("/login") || pathname.startsWith("/signup");
 
   return (
     <nav
@@ -28,6 +32,29 @@ export function MobileBottomNav() {
           </Link>
         );
       })}
+
+      {session?.user ? (
+        <form action={logout} className="flex flex-1">
+          <button
+            type="submit"
+            className="flex flex-1 flex-col items-center gap-1 py-2.5 text-xs text-ink-soft"
+          >
+            <LogOut className="h-5 w-5" strokeWidth={1.75} />
+            로그아웃
+          </button>
+        </form>
+      ) : (
+        <Link
+          href="/login"
+          className={`flex flex-1 flex-col items-center gap-1 py-2.5 text-xs ${
+            accountActive ? "text-gold" : "text-ink-soft"
+          }`}
+          aria-current={accountActive ? "page" : undefined}
+        >
+          <UserRound className="h-5 w-5" strokeWidth={accountActive ? 2 : 1.75} />
+          로그인
+        </Link>
+      )}
     </nav>
   );
 }
